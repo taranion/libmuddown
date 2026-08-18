@@ -2,6 +2,7 @@ package org.prelle.muddown;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -77,13 +78,14 @@ public class MessageEnvelopeTest {
                 envelope.getMuddown()
         );
         
-        // Test 2
-        json = "{\"v\":1,\"id\":\"897a47fa-a310-4664-b522-1b3c39becf13\",\"type\":\"room\",\"timestamp\":\"2026-08-18T09:30:37.390Z\",\"muddown\":\":::room{id=\\\"town-square\\\" region=\\\"northkeep\\\" lighting=\\\"bright\\\"}\\n# Town Square\\n\\nA bustling cobblestone square at the heart of Northkeep. A weathered stone fountain\\nstands in the center, its water still clear. Merchants call out from colorful stalls,\\nand the smell of fresh bread drifts from the **bakery** to the east.\\n\\n## Exits\\n- [North](go:north) — The Iron Gate\\n- [East](go:east) — Bakery Lane\\n- [South](go:south) — Docks District\\n- [West](go:west) — Temple Road\\n\\n## Present\\n- A [town crier](npc:crier) stands near the fountain, ringing a bell.\\n\\n## Items\\n- [Notice Board](item:notice-board)\\n:::\",\"meta\":{\"room_id\":\"town-square\",\"region\":\"northkeep\"}}";  
+        // Test 3 - Nested complex meta object
+        json = "{\"v\":1,\"id\":\"bfa29203-3e2d-4279-95c3-3f26812e1582\",\"type\":\"system\",\"timestamp\":\"2026-08-18T18:50:04.720Z\",\"muddown\":\"\",\"meta\":{\"inventoryState\":{\"items\":[],\"equipped\":{\"weapon\":null,\"armor\":null,\"accessory\":null}}}}";
         envelope = gson.fromJson(json, MessageEnvelope.class);
-        assertEquals(1, envelope.getVersion(), "Version should be 1");
-        assertEquals(UUID.fromString("897a47fa-a310-4664-b522-1b3c39becf13"), envelope.getId());
-        assertEquals(MessageType.ROOM, envelope.getType());
-
+        assertNotNull(envelope);
+        assertEquals(UUID.fromString("bfa29203-3e2d-4279-95c3-3f26812e1582"), envelope.getId());
+        assertEquals(MessageType.SYSTEM, envelope.getType());
+        assertNotNull(envelope.getMeta());
+        assertTrue(envelope.getMeta().containsKey("inventoryState"));
     }
     
 }

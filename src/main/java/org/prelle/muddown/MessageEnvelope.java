@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 
+import org.prelle.mudevents.MUDEvent;
+
 import com.google.gson.annotations.SerializedName;
 
 import lombok.Data;
@@ -12,7 +14,7 @@ import lombok.Data;
  * 
  */
 @Data
-public class MessageEnvelope {
+public class MessageEnvelope implements MUDEvent {
 	
 	@SerializedName("v")
 	private int version;
@@ -22,7 +24,7 @@ public class MessageEnvelope {
 	/** MUDDown text (Only server to client) */
 	private String muddown;
 	/** Metadata (Only server to client) */
-	private Map<String, String> meta;
+	private Map<String, Object> meta;
 	
 	/** Typed command (Only client to server) */
 	private String command;
