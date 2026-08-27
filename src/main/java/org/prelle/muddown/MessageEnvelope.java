@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 
-import org.prelle.mudevents.MUDEvent;
+import org.prelle.mudevents.PipeEvent;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -14,7 +14,7 @@ import lombok.Data;
  * 
  */
 @Data
-public class MessageEnvelope implements MUDEvent {
+public class MessageEnvelope implements PipeEvent {
 	
 	@SerializedName("v")
 	private int version;
